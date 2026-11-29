@@ -16,6 +16,10 @@ SITE = "https://www.knotandrune.com/"
 # Until both are filled in, the sign-up box says sign-ups open soon.
 SIGNUP_FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLScdY_EC4-Mk2mtf2GYNGiBjrJjCQNTS5kVH1RhaqPq5ZFfNpQ/formResponse"      # e.g. https://docs.google.com/forms/d/e/XXXX/formResponse
 SIGNUP_EMAIL_ENTRY = "entry.1439010666"      # e.g. entry.123456789
+# Optional: entry id of a short-answer "Signed up from" question on the same form.
+# When set, every sign-up box sends which page it came from, so the sheet can
+# tell Sealed Glen sign-ups from coloring-page sign-ups.
+SIGNUP_SOURCE_ENTRY = ""      # e.g. entry.987654321
 
 PAGES = [
     # file, nav label, <title>, meta description
@@ -93,8 +97,9 @@ FOOTER = """<footer class="site-footer">
 def signup(form_id, button="Send me the free pages", thanks="Thank you. Your free pages are on their way."):
     action = f' action="{SIGNUP_FORM_ACTION}" method="POST" target="sink-{form_id}"' if SIGNUP_FORM_ACTION and SIGNUP_EMAIL_ENTRY else ""
     name = SIGNUP_EMAIL_ENTRY or "email"
+    source = f'<input type="hidden" name="{SIGNUP_SOURCE_ENTRY}" value="{form_id.replace("signup-", "")}">' if SIGNUP_SOURCE_ENTRY else ""
     sink = f'<iframe name="sink-{form_id}" title="Sign-up submission" hidden></iframe>' if action else ""
-    return f"""<form class="signup-form" id="{form_id}"{action} data-thanks="{thanks}" novalidate>
+    return f"""<form class="signup-form" id="{form_id}"{action} data-thanks="{thanks}" novalidate>{source}
   <div class="fields" style="display:contents">
     <label for="{form_id}-email">Your email</label>
     <input type="email" id="{form_id}-email" name="{name}" autocomplete="email" required placeholder="you@example.com">
