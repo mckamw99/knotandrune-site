@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Coloring Pages | Knot & Rune</title>
-<meta name="description" content="Free printable coloring pages from Knot & Rune books, sent by email.">
+<meta name="description" content="Print a free Highland cow coloring page from Wee Highland Coos, a Wee Knot book from Knot & Rune.">
 <meta property="og:title" content="Free Coloring Pages | Knot & Rune">
-<meta property="og:description" content="Free printable coloring pages from Knot & Rune books, sent by email.">
+<meta property="og:description" content="Print a free Highland cow coloring page from Wee Highland Coos, a Wee Knot book from Knot & Rune.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://www.knotandrune.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -35,33 +35,32 @@
   <div class="wrap">
     <span class="label">Free pages</span>
     <h1 class="display-xl">Color one free</h1>
-    <p class="lead">Printable pages from our books, sent to your inbox. Print them at home on plain or heavier paper, as many times as you like for your own use.</p>
+    <p class="lead">A printable page from our books, no email needed. Print it at home on plain or heavier paper, as many times as you like for your own use.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap signup-grid" style="color:var(--ink)">
     <div>
-      <h2 class="display">What you'll get</h2>
-      <ul class="ticks">
-        <li>Sign medallions from <em>The Celtic Tree Zodiac</em>, each with its Ogham letter</li>
-        <li>New pages as each book comes together</li>
-        <li>One email when a new book is out</li>
-      </ul>
-      <div class="signup" style="padding:24px;border-radius:3px;margin-top:1.4rem">
-        <h3 style="color:var(--cream)">Send me the free pages</h3>
-        <form class="signup-form" id="signup-free-pages" action="https://docs.google.com/forms/d/e/1FAIpQLScdY_EC4-Mk2mtf2GYNGiBjrJjCQNTS5kVH1RhaqPq5ZFfNpQ/formResponse" method="POST" target="sink-signup-free-pages" novalidate>
+      <h2 class="display">Coo and calf</h2>
+      <p>A mother coo and her calf in a sunny meadow, from <em>Wee Highland Coos</em>, a book in our Wee Knot series for ages 4&ndash;8. The page comes with a fact and a Gaelic word to say out loud.</p>
+      <div class="actions"><a class="btn" href="downloads/wee-knot-coo-and-calf.pdf" download>Download the free page (PDF)</a><a class="btn secondary" href="https://www.amazon.com/dp/B0HSKRGBNN" aria-label="Buy Wee Highland Coos on Amazon">See the book on Amazon</a></div>
+      <p class="caption" style="margin-top:1rem">US Letter size. Free for home and classroom use, not for resale.</p>
+      <div class="signup on-dark" style="padding:24px;border-radius:3px;margin-top:1.8rem">
+        <h3 style="color:var(--cream)">Hear about new pages</h3>
+        <p>For parents, teachers and grown-up colorists: one email when there's a new free page or book.</p>
+        <form class="signup-form" id="signup-free-pages" action="https://docs.google.com/forms/d/e/1FAIpQLScdY_EC4-Mk2mtf2GYNGiBjrJjCQNTS5kVH1RhaqPq5ZFfNpQ/formResponse" method="POST" target="sink-signup-free-pages" data-thanks="Thank you. We'll write when there's something new." novalidate>
   <div class="fields" style="display:contents">
     <label for="signup-free-pages-email">Your email</label>
     <input type="email" id="signup-free-pages-email" name="entry.1439010666" autocomplete="email" required placeholder="you@example.com">
-    <button class="btn" type="submit">Send me the free pages</button>
+    <button class="btn" type="submit">Join the list</button>
   </div>
   <p class="form-msg" role="status" hidden></p>
 </form><iframe name="sink-signup-free-pages" title="Sign-up submission" hidden></iframe>
 <p class="caption" style="color:inherit;opacity:.8;margin-top:.6rem">One email when there's something new. Unsubscribe any time.</p>
       </div>
     </div>
-    <img src="images/celtic-tree-zodiac-medallions.jpg" alt="Three knotwork sign medallions for birch, oak and elder, each with its Ogham letter" width="760" height="248">
+    <img class="page-preview" src="images/free-coo-and-calf-preview.jpg" alt="Coloring page of a Highland cow and her calf in a meadow of flowers" width="560" height="775" loading="lazy">
   </div>
 </section>
 
@@ -79,7 +78,7 @@
       </div>
       <div>
         <h4>Shops &amp; societies</h4>
-        <p style="font-size:.95rem">Clan societies, Highland games vendors and shops: wholesale details will be posted here before launch.</p>
+        <p style="font-size:.95rem">Clan societies, Highland games vendors and shops: wholesale details will be posted here when they are ready.</p>
       </div>
     </div>
     <div class="legal">
@@ -97,7 +96,7 @@
       var msg = f.querySelector('.form-msg'), email = f.querySelector('input[type="email"]');
       if (!email.value || !email.checkValidity()) { e.preventDefault(); msg.hidden = false; msg.textContent = 'Please enter a valid email address.'; email.focus(); return; }
       if (!f.getAttribute('action')) { e.preventDefault(); msg.hidden = false; msg.textContent = 'Sign-ups open soon. Please check back at launch.'; return; }
-      setTimeout(function () { f.querySelector('.fields').hidden = true; msg.hidden = false; msg.textContent = 'Thank you. Your free pages are on their way.'; }, 400);
+      setTimeout(function () { f.querySelector('.fields').hidden = true; msg.hidden = false; msg.textContent = f.dataset.thanks; }, 400);
     });
   });
 })();

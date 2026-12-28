@@ -4,6 +4,7 @@ Each page body lives in src/<name>.html. This script wraps every body with the
 shared header and footer and writes the finished page to the site root.
 Run:  python3 build.py
 """
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -15,15 +16,19 @@ SITE = "https://www.knotandrune.com/"
 # Until both are filled in, the sign-up box says sign-ups open soon.
 SIGNUP_FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLScdY_EC4-Mk2mtf2GYNGiBjrJjCQNTS5kVH1RhaqPq5ZFfNpQ/formResponse"      # e.g. https://docs.google.com/forms/d/e/XXXX/formResponse
 SIGNUP_EMAIL_ENTRY = "entry.1439010666"      # e.g. entry.123456789
+# Optional: entry id of a short-answer "Signed up from" question on the same form.
+# When set, every sign-up box sends which page it came from, so the sheet can
+# tell Sealed Glen sign-ups from coloring-page sign-ups.
+SIGNUP_SOURCE_ENTRY = ""      # e.g. entry.987654321
 
 PAGES = [
     # file, nav label, <title>, meta description
     ("index.html", "Home", "Knot & Rune | Where the knots meet the runes",
      "Coloring books and keepsakes from the places where Celtic, Norse and Highland worlds meet. Every page carries a short, sourced note of real history or lore."),
     ("books.html", "Books", "Books | Knot & Rune",
-     "The Celtic Tree Zodiac and the Knot & Rune line-up of adult and Wee Knot coloring books."),
+     "Highland cow and Scottish folklore coloring books for kids from Wee Knot, plus The Celtic Tree Zodiac and Viking Runes for adults. All on Amazon."),
     ("free-pages.html", "Free Pages", "Free Coloring Pages | Knot & Rune",
-     "Free printable coloring pages from Knot & Rune books, sent by email."),
+     "Print a free Highland cow coloring page from Wee Highland Coos, a Wee Knot book from Knot & Rune."),
     ("lore.html", "Lore", "Lore | Knot & Rune",
      "Short, sourced pieces on Ogham, the tree calendar and the Norse-Gael north."),
     ("about.html", "About", "About | Knot & Rune",
@@ -62,7 +67,7 @@ FOOTER = """<footer class="site-footer">
       </div>
       <div>
         <h4>Shops &amp; societies</h4>
-        <p style="font-size:.95rem">Clan societies, Highland games vendors and shops: wholesale details will be posted here before launch.</p>
+        <p style="font-size:.95rem">Clan societies, Highland games vendors and shops: wholesale details will be posted here when they are ready.</p>
       </div>
     </div>
     <div class="legal">
@@ -80,22 +85,23 @@ FOOTER = """<footer class="site-footer">
       var msg = f.querySelector('.form-msg'), email = f.querySelector('input[type="email"]');
       if (!email.value || !email.checkValidity()) { e.preventDefault(); msg.hidden = false; msg.textContent = 'Please enter a valid email address.'; email.focus(); return; }
       if (!f.getAttribute('action')) { e.preventDefault(); msg.hidden = false; msg.textContent = 'Sign-ups open soon. Please check back at launch.'; return; }
-      setTimeout(function () { f.querySelector('.fields').hidden = true; msg.hidden = false; msg.textContent = 'Thank you. Your free pages are on their way.'; }, 400);
+      setTimeout(function () { f.querySelector('.fields').hidden = true; msg.hidden = false; msg.textContent = f.dataset.thanks; }, 400);
     });
   });
 })();
 </script>"""
 
 
-def signup(form_id):
+def signup(form_id, button="Send me the free pages", thanks="Thank you. Your free pages are on their way."):
     action = f' action="{SIGNUP_FORM_ACTION}" method="POST" target="sink-{form_id}"' if SIGNUP_FORM_ACTION and SIGNUP_EMAIL_ENTRY else ""
     name = SIGNUP_EMAIL_ENTRY or "email"
+    source = f'<input type="hidden" name="{SIGNUP_SOURCE_ENTRY}" value="{form_id.replace("signup-", "")}">' if SIGNUP_SOURCE_ENTRY else ""
     sink = f'<iframe name="sink-{form_id}" title="Sign-up submission" hidden></iframe>' if action else ""
-    return f"""<form class="signup-form" id="{form_id}"{action} novalidate>
+    return f"""<form class="signup-form" id="{form_id}"{action} data-thanks="{thanks}" novalidate>{source}
   <div class="fields" style="display:contents">
     <label for="{form_id}-email">Your email</label>
     <input type="email" id="{form_id}-email" name="{name}" autocomplete="email" required placeholder="you@example.com">
-    <button class="btn" type="submit">Send me the free pages</button>
+    <button class="btn" type="submit">{button}</button>
   </div>
   <p class="form-msg" role="status" hidden></p>
 </form>{sink}
@@ -104,7 +110,10 @@ def signup(form_id):
 
 def page(file, title, desc):
     body = (SRC / file).read_text()
-    body = body.replace("{{SIGNUP}}", signup("signup-" + file.split(".")[0]))
+    form_id = "signup-" + file.split(".")[0]
+    body = body.replace("{{SIGNUP}}", signup(form_id))
+    # {{SIGNUP:button text|thank-you message}} customizes the sign-up box for one page.
+    body = re.sub(r"\{\{SIGNUP:([^|}]*)\|([^}]*)\}\}", lambda m: signup(form_id, m[1], m[2]), body)
     canon = SITE + ("" if file == "index.html" else file)
     return f"""<!doctype html>
 <html lang="en">
