@@ -32,7 +32,7 @@ PAGES = [
     ("lore.html", "Lore", "Lore | Knot & Rune",
      "Short, sourced pieces on Ogham, the tree calendar and the Norse-Gael north."),
     ("about.html", "About", "About | Knot & Rune",
-     "Knot & Rune is a small publishing imprint of Aequitas Network LLC. Books by W. Kroboth."),
+     "Knot & Rune is a small publishing imprint of Aequitas Network LLC. Books by W Kroboth."),
 ]
 NAV = [p for p in PAGES if p[0] != "index.html"]
 
@@ -71,8 +71,8 @@ FOOTER = """<footer class="site-footer">
       </div>
     </div>
     <div class="legal">
-      <p>Knot &amp; Rune is an imprint of Aequitas Network LLC. Books by W. Kroboth.</p>
-      <p>&copy; 2026 Aequitas Network LLC. Book text and art &copy; W. Kroboth.</p>
+      <p>Knot &amp; Rune is an imprint of Aequitas Network LLC. Books by W Kroboth.</p>
+      <p>&copy; 2026 Aequitas Network LLC. Book text and art &copy; W Kroboth.</p>
     </div>
   </div>
 </footer>
