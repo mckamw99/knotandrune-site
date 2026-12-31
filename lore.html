@@ -76,12 +76,12 @@
       </div>
       <div>
         <h4>Shops &amp; societies</h4>
-        <p style="font-size:.95rem">Clan societies, Highland games vendors and shops: wholesale details will be posted here before launch.</p>
+        <p style="font-size:.95rem">Clan societies, Highland games vendors and shops: wholesale details will be posted here when they are ready.</p>
       </div>
     </div>
     <div class="legal">
-      <p>Knot &amp; Rune is an imprint of Aequitas Network LLC. Books by W. Kroboth.</p>
-      <p>&copy; 2026 Aequitas Network LLC. Book text and art &copy; W. Kroboth.</p>
+      <p>Knot &amp; Rune is an imprint of Aequitas Network LLC. Books by W Kroboth.</p>
+      <p>&copy; 2026 Aequitas Network LLC. Book text and art &copy; W Kroboth.</p>
     </div>
   </div>
 </footer>
@@ -94,7 +94,7 @@
       var msg = f.querySelector('.form-msg'), email = f.querySelector('input[type="email"]');
       if (!email.value || !email.checkValidity()) { e.preventDefault(); msg.hidden = false; msg.textContent = 'Please enter a valid email address.'; email.focus(); return; }
       if (!f.getAttribute('action')) { e.preventDefault(); msg.hidden = false; msg.textContent = 'Sign-ups open soon. Please check back at launch.'; return; }
-      setTimeout(function () { f.querySelector('.fields').hidden = true; msg.hidden = false; msg.textContent = 'Thank you. Your free pages are on their way.'; }, 400);
+      setTimeout(function () { f.querySelector('.fields').hidden = true; msg.hidden = false; msg.textContent = f.dataset.thanks; }, 400);
     });
   });
 })();
