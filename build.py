@@ -26,15 +26,15 @@ PAGES = [
     ("index.html", "Home", "Knot & Rune | Where the knots meet the runes",
      "Coloring books and keepsakes from the places where Celtic, Norse and Highland worlds meet. Every page carries a short, sourced note of real history or lore."),
     ("books.html", "Books", "Books | Knot & Rune",
-     "The Celtic Tree Zodiac and the Knot & Rune line-up of adult and Wee Knot coloring books."),
+     "Highland cow and Scottish folklore coloring books for kids from Wee Knot, plus The Celtic Tree Zodiac and Viking Runes for adults. All on Amazon."),
     ("free-pages.html", "Free Pages", "Free Coloring Pages | Knot & Rune",
-     "Free printable coloring pages from Knot & Rune books, sent by email."),
+     "Print a free Highland cow coloring page from Wee Highland Coos, a Wee Knot book from Knot & Rune."),
     ("the-sealed-glen.html", "The Sealed Glen", "The Sealed Glen | A story in letters from Knot & Rune",
      "The Sealed Glen is a Highland story told in monthly letters by mail. Story One, The Gold in the Kyle, is set on the north coast of Scotland in 1746. Coming 2027."),
     ("lore.html", "Lore", "Lore | Knot & Rune",
      "Short, sourced pieces on Ogham, the tree calendar and the Norse-Gael north."),
     ("about.html", "About", "About | Knot & Rune",
-     "Knot & Rune is a small publishing imprint of Aequitas Network LLC. Books by W. Kroboth."),
+     "Knot & Rune is a small publishing imprint of Aequitas Network LLC. Books by W Kroboth."),
 ]
 NAV = [p for p in PAGES if p[0] != "index.html"]
 
@@ -69,12 +69,12 @@ FOOTER = """<footer class="site-footer">
       </div>
       <div>
         <h4>Shops &amp; societies</h4>
-        <p style="font-size:.95rem">Clan societies, Highland games vendors and shops: wholesale details will be posted here before launch.</p>
+        <p style="font-size:.95rem">Clan societies, Highland games vendors and shops: wholesale details will be posted here when they are ready.</p>
       </div>
     </div>
     <div class="legal">
-      <p>Knot &amp; Rune is an imprint of Aequitas Network LLC. Books by W. Kroboth.</p>
-      <p>&copy; 2026 Aequitas Network LLC. Book text and art &copy; W. Kroboth.</p>
+      <p>Knot &amp; Rune is an imprint of Aequitas Network LLC. Books by W Kroboth.</p>
+      <p>&copy; 2026 Aequitas Network LLC. Book text and art &copy; W Kroboth.</p>
     </div>
   </div>
 </footer>
