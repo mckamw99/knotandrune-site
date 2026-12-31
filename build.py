@@ -32,6 +32,8 @@ PAGES = [
      "Highland cow and Scottish folklore coloring books for kids from Wee Knot, plus The Celtic Tree Zodiac and Viking Runes for adults. All on Amazon."),
     ("free-pages.html", "Free Pages", "Free Coloring Pages | Knot & Rune",
      "Print a free Highland cow coloring page from Wee Highland Coos, a Wee Knot book from Knot & Rune."),
+    ("the-sealed-glen.html", "The Sealed Glen", "The Sealed Glen | A story in letters from Knot & Rune",
+     "The Sealed Glen is a Highland story told in monthly letters by mail. Story One, The Gold in the Kyle, is set on the north coast of Scotland in 1746. Coming 2027."),
     ("lore.html", "Lore", "Lore | Knot & Rune",
      "Short, sourced pieces on Ogham, the tree calendar and the Norse-Gael north."),
     ("about.html", "About", "About | Knot & Rune",
@@ -66,7 +68,7 @@ FOOTER = """<footer class="site-footer">
       </div>
       <div>
         <h4>Explore</h4>
-        <ul><li><a href="books.html">Books</a></li><li><a href="free-pages.html">Free coloring pages</a></li><li><a href="lore.html">Lore</a></li><li><a href="about.html">About</a></li></ul>
+        <ul><li><a href="books.html">Books</a></li><li><a href="the-sealed-glen.html">The Sealed Glen</a></li><li><a href="free-pages.html">Free coloring pages</a></li><li><a href="lore.html">Lore</a></li><li><a href="about.html">About</a></li></ul>
       </div>
       <div>
         <h4>Shops &amp; societies</h4>
