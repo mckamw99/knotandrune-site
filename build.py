@@ -4,12 +4,15 @@ Each page body lives in src/<name>.html. This script wraps every body with the
 shared header and footer and writes the finished page to the site root.
 Run:  python3 build.py
 """
+import hashlib
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "src"
 SITE = "https://www.knotandrune.com/"
+# Changes whenever the stylesheet does, so returning visitors get the new one at once.
+CSS_VERSION = hashlib.sha256((ROOT / "assets/styles.css").read_bytes()).hexdigest()[:8]
 
 # Email sign-up. Create a Google Form with one "Email" question, then paste its
 # formResponse URL and the email field's entry id here and rebuild.
@@ -138,7 +141,7 @@ def page(file, title, desc):
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#1D3B2A">
 {FONTS}
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/styles.css?v={CSS_VERSION}">
 </head>
 <body>
 {header(file)}
